@@ -3,6 +3,7 @@ package config
 import (
 	"log"
 	"os"
+	"strings"
 
 	"github.com/spf13/viper"
 )
@@ -33,6 +34,10 @@ func loadEnvVariables() (config *EnvConfigs) {
 	}
 	if err := viper.Unmarshal(&config); err != nil {
 		log.Fatal(err)
+	}
+	config.JwtSecret = os.Getenv("JWT_SECRET")
+	if strings.TrimSpace(config.JwtSecret) == "" {
+		log.Fatal("JWT_SECRET is required")
 	}
 	return
 }
